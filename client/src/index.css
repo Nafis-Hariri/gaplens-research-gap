@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── GapLens design tokens ──────────────────────────────────────────────────
+   "Paper" light theme: ivory ground, ink text, violet-ink accent.
+   Dark theme: deep ink ground, same accent family. */
+:root {
+  --radius: 0.875rem;
+
+  --background: #fbfaf7;
+  --foreground: #17151f;
+  --card: #ffffff;
+  --card-foreground: #17151f;
+  --popover: #ffffff;
+  --popover-foreground: #17151f;
+
+  --primary: #4f35e8;
+  --primary-foreground: #ffffff;
+  --secondary: #f2efe8;
+  --secondary-foreground: #2a2635;
+  --muted: #f4f1ea;
+  --muted-foreground: #6f6a5f;
+  --accent: #efeaff;
+  --accent-foreground: #3a24b8;
+  --destructive: #b4342a;
+  --destructive-foreground: #ffffff;
+
+  --border: #e6e2da;
+  --input: #e6e2da;
+  --ring: #6d4dff;
+
+  /* semantic extras */
+  --mint: #12a594;
+  --amber: #c77d0a;
+  --brick: #b4342a;
+  --ink-soft: #8a8578;
+  --paper-line: #e6e2da;
+}
+
+.dark {
+  --background: #0b1020;
+  --foreground: #e8eaf2;
+  --card: #151b2e;
+  --card-foreground: #e8eaf2;
+  --popover: #151b2e;
+  --popover-foreground: #e8eaf2;
+
+  --primary: #8b74ff;
+  --primary-foreground: #0b1020;
+  --secondary: #1d2438;
+  --secondary-foreground: #e8eaf2;
+  --muted: #1a2134;
+  --muted-foreground: #9aa3bd;
+  --accent: #232a44;
+  --accent-foreground: #cfc6ff;
+  --destructive: #e2604f;
+  --destructive-foreground: #0b1020;
+
+  --border: #262e46;
+  --input: #262e46;
+  --ring: #8b74ff;
+
+  --mint: #2ec4b0;
+  --amber: #e0a33a;
+  --brick: #e2604f;
+  --ink-soft: #7d869e;
+  --paper-line: #262e46;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-mint: var(--mint);
+  --color-amber: var(--amber);
+  --color-brick: var(--brick);
+  --color-ink-soft: var(--ink-soft);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --font-display: "Fraunces", "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 22%, transparent);
+  }
+}
+
+@layer components {
+  /* Type scale — five deliberate levels, not one size everywhere. */
+  .t-display {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+  .t-h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .t-h3 {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .t-body {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+  .t-caption {
+    font-size: 0.78125rem;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    font-weight: 500;
+  }
+  .t-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .paper-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow:
+      0 1px 2px rgba(23, 21, 31, 0.04),
+      0 8px 24px -18px rgba(23, 21, 31, 0.18);
+  }
+
+  .hairline {
+    border-top: 1px solid var(--border);
+  }
+
+  .grain {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in srgb, var(--foreground) 7%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 22px 22px;
+  }
+
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Print: the report is the deliverable, so strip chrome and keep the content. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+  .paper-card {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    break-inside: avoid;
+  }
+  .print-break {
+    break-before: page;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #555;
+  }
+}
