@@ -105,6 +105,10 @@ untuk Cloud Run / host container mana pun.
 | `CONTACT_EMAIL` | tidak | `gaplens@example.org` | User-Agent / polite pool Crossref & OpenAlex |
 | `OPENALEX_API_KEY` | tidak | — | Naikkan kuota OpenAlex |
 | `SEMANTIC_SCHOLAR_API_KEY` | tidak | — | Naikkan kuota Semantic Scholar |
+| `APP_BASE_URL` | tidak | `http://localhost:3000` | Basis URL tautan verifikasi email (wajib diisi domain publik) |
+| `REQUIRE_EMAIL_VERIFICATION` | tidak | `0` | `1` = analisis hanya bisa dibuat setelah email terverifikasi |
+| `RESEND_API_KEY` | tidak | — | Pengiriman email verifikasi (Resend); tanpa ini tautan dicetak ke log server |
+| `MAIL_FROM` | tidak | `GapLens <onboarding@resend.dev>` | Alamat pengirim email verifikasi |
 
 Tanpa kunci API apa pun aplikasi tetap berjalan — semua sumber dipanggil
 anonim dan statusnya per sumber dilaporkan di laporan.

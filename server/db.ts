@@ -1,7 +1,7 @@
 // ── AGENT-OWNED: business data-access ────────────────────────────────────────
-import { and, desc, eq, ilike, sql } from "drizzle-orm";
+import { and, desc, eq, ilike, isNotNull, sql } from "drizzle-orm";
 import { db } from "./_core/db";
-import { analyses } from "../drizzle/schema";
+import { analyses, emailVerifications } from "../drizzle/schema";
 
 export type AnalysisRow = typeof analyses.$inferSelect;
 
@@ -89,4 +89,18 @@ export async function countAnalysesByOwner(ownerId: string) {
     .from(analyses)
     .where(eq(analyses.ownerId, ownerId));
   return rows[0]?.n ?? 0;
+}
+
+/**
+ * True once the account has consumed any email-verification token
+ * (`email_verifications.used_at` set). Derived state — the `users` system table
+ * is never written to from business code.
+ */
+export async function isEmailVerified(userId: string) {
+  const rows = await db
+    .select({ id: emailVerifications.id })
+    .from(emailVerifications)
+    .where(and(eq(emailVerifications.userId, userId), isNotNull(emailVerifications.usedAt)))
+    .limit(1);
+  return rows.length > 0;
 }

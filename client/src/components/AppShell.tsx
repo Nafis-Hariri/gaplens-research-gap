@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { Moon, Sun, Library, Plus, LogOut, Sparkles } from "lucide-react";
+import { Moon, Sun, Library, Plus, LogOut, Sparkles, MailWarning } from "lucide-react";
 import { useAuth } from "@/_core/useAuth";
+import { trpc } from "@/_core/trpc";
 import { cn } from "@/lib/utils";
 
 function useTheme() {
@@ -62,6 +63,11 @@ export default function AppShell({
 }) {
   const { user, logout } = useAuth();
   const [location, navigate] = useLocation();
+  const utils = trpc.useUtils();
+  const resend = trpc.auth.resendVerification.useMutation({
+    onSuccess: () => utils.auth.me.invalidate(),
+  });
+  const unverified = user && user.emailVerified === false;
 
   const navItem = (href: string, label: string, Icon: typeof Library) => {
     const active = location === href || (href !== "/" && location.startsWith(href));
@@ -130,6 +136,25 @@ export default function AppShell({
           </div>
         </div>
       </header>
+
+      {unverified && (
+        <div className="border-b border-amber-500/40 bg-amber-500/10">
+          <div className={cn("mx-auto flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-[0.8125rem] text-amber-900 dark:text-amber-200 sm:px-6", wide ? "max-w-[1180px]" : "max-w-[980px]")}>
+            <span className="inline-flex items-center gap-2">
+              <MailWarning className="h-4 w-4" />
+              Email belum diverifikasi.
+            </span>
+            <button
+              type="button"
+              onClick={() => resend.mutate()}
+              disabled={resend.isPending}
+              className="focus-ring rounded-[9px] px-2.5 py-1 text-[0.8125rem] font-medium underline underline-offset-4 hover:text-foreground disabled:opacity-50"
+            >
+              {resend.isPending ? "Mengirim…" : resend.data?.delivered === false ? "Kirim ulang (email belum terpasang)" : "Kirim ulang tautan"}
+            </button>
+          </div>
+        </div>
+      )}
 
       <main className={cn("flex-1", bare ? "" : "mx-auto w-full px-4 py-8 sm:px-6 sm:py-10", wide ? "max-w-[1180px]" : "max-w-[980px]")}>
         {children}

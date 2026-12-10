@@ -7,24 +7,71 @@ import * as q from "./db";
 import { collectBibliometrics } from "./services/bibliometrics";
 import { runGapEngine, ENGINE_VERSION } from "./services/gapEngine";
 import { FIELDS, RESEARCH_TYPES, type Bibliometrics } from "../shared/gaplens";
+import { rateLimit, LIMITS, MAX_ANALYSES_PER_USER } from "./services/rateLimit";
+import {
+  consumeVerificationToken,
+  emailVerificationRequired,
+  issueVerificationToken,
+} from "./services/emailVerification";
 
 const authRouter = router({
-  me: publicProcedure.query(({ ctx }) => ctx.user),
+  // Returns the session user plus whether their email is verified. Kept on the
+  // business router (not _core) because verification state lives in a business
+  // table (`email_verifications`), not in the auth layer.
+  me: publicProcedure.query(async ({ ctx }) => {
+    if (!ctx.user) return null;
+    const emailVerified = await q.isEmailVerified(ctx.user.id);
+    return { ...ctx.user, emailVerified };
+  }),
 
   signup: publicProcedure
+    .use(rateLimit({ name: "auth.signup", ...LIMITS.signup, message: "Terlalu banyak pendaftaran." }))
     .input(z.object({ email: z.email(), password: z.string().min(8), name: z.string().optional() }))
     .mutation(async ({ ctx, input }) => {
       try {
         const user = await registerLocalUser(input.email, input.password, input.name);
+        // Issue (and try to send) a verification link. Delivery failure must not
+        // fail registration — the account still exists and the flag is ignored
+        // when REQUIRE_EMAIL_VERIFICATION is off.
+        const queue = issueVerificationToken(user.id, user.email).then(
+          (r) => r,
+          (err) => {
+            // eslint-disable-next-line no-console
+            console.error("[auth.signup] verification issue failed", err);
+            return { verifyUrl: "", delivered: false };
+          },
+        );
         await authProvider().login(ctx.c, input.email, input.password);
-        return user;
+        const issued = await queue;
+        return { ...user, emailVerified: false, verificationPending: !issued.delivered };
       } catch (e: unknown) {
         if (e instanceof EmailTakenError) throw new TRPCError({ code: "CONFLICT", message: e.message });
         throw e;
       }
     }),
 
+  verifyEmail: publicProcedure
+    .input(z.object({ token: z.string().min(1) }))
+    .mutation(async ({ input }) => {
+      const res = await consumeVerificationToken(input.token);
+      if (!res.ok) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: res.reason === "expired" ? "Tautan verifikasi sudah kedaluwarsa." : "Tautan verifikasi tidak valid.",
+        });
+      }
+      return { ok: true };
+    }),
+
+  resendVerification: protectedProcedure
+    .use(rateLimit({ name: "auth.resendVerification", ...LIMITS.resendVerification, message: "Terlalu sering meminta tautan." }))
+    .mutation(async ({ ctx }) => {
+      const delivered = await issueVerificationToken(ctx.user.id, ctx.user.email);
+      return { delivered: delivered.delivered };
+    }),
+
   login: publicProcedure
+    .use(rateLimit({ name: "auth.login", ...LIMITS.login, message: "Terlalu banyak percobaan masuk." }))
     .input(z.object({ email: z.email(), password: z.string() }))
     .mutation(async ({ ctx, input }) => {
       try {
@@ -57,6 +104,7 @@ const analysesRouter = router({
   count: protectedProcedure.query(({ ctx }) => q.countAnalysesByOwner(ctx.user.id)),
 
   create: protectedProcedure
+    .use(rateLimit({ name: "analyses.create", ...LIMITS.createAnalysis, by: "user", message: "Kuota analisis per jam tercapai." }))
     .input(
       z.object({
         title: z.string().trim().min(3, "Judul minimal 3 karakter.").max(300, "Judul maksimal 300 karakter."),
@@ -67,6 +115,23 @@ const analysesRouter = router({
       }),
     )
     .mutation(async ({ ctx, input }) => {
+      // Abuse / cost guards: every analysis fans out to three third-party APIs
+      // and stores a large jsonb row, so an unbounded account is a free quota
+      // drain. Both checks are cheap reads and run before any outbound call.
+      if (emailVerificationRequired() && !(await q.isEmailVerified(ctx.user.id))) {
+        throw new TRPCError({
+          code: "FORBIDDEN",
+          message: "Verifikasi email Anda dulu sebelum membuat analisis.",
+        });
+      }
+      const owned = await q.countAnalysesByOwner(ctx.user.id);
+      if (owned >= MAX_ANALYSES_PER_USER) {
+        throw new TRPCError({
+          code: "TOO_MANY_REQUESTS",
+          message: `Batas ${MAX_ANALYSES_PER_USER} analisis per akun tercapai. Hapus beberapa analisis lama dulu.`,
+        });
+      }
+
       const scopeNote = input.scopeNote?.trim() ? input.scopeNote.trim() : null;
 
       // 1. Real bibliometrics from the three open sources (never invented).

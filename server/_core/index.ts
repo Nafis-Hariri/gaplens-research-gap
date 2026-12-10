@@ -10,9 +10,13 @@ import { serveAppStorage } from "./storage";
 import { getJob } from "./jobs";
 import { mountClient } from "./serve";
 import { env } from "./env";
+import { securityHeaders } from "../security";
 
 // Single process: tRPC API + scoped storage proxy + job callbacks + (prod) SPA.
 const app = new Hono();
+
+// Baseline security headers on every response (API + SPA + static).
+app.use("*", securityHeaders);
 
 app.get("/api/health", (c) => c.json({ ok: true }));
 

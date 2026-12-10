@@ -15,6 +15,13 @@
       "when": 1796304186647,
       "tag": "0001_curvy_korg",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796870041439,
+      "tag": "0002_bouncy_mastermind",
+      "breakpoints": true
     }
   ]
 }

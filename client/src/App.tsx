@@ -6,6 +6,7 @@ import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 import NewAnalysis from "./pages/NewAnalysis";
 import AnalysisReport from "./pages/AnalysisReport";
+import Verifikasi from "./pages/Verifikasi";
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
       <Route path="/" component={Home} />
       <Route path="/login" component={Login} />
       <Route path="/signup" component={Signup} />
+      <Route path="/verifikasi" component={Verifikasi} />
       <Route path="/dashboard">
         <Protected>
           <Dashboard />

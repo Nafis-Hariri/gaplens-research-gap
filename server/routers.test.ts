@@ -34,12 +34,24 @@ vi.mock("./services/bibliometrics", () => ({
   collectBibliometrics: vi.fn(),
 }));
 
+// Email verification pulls in _core/db → _core/env, which would require a live
+// DATABASE_URL/JWT_SECRET at import time. It is mocked here for the same reason
+// bibliometrics is, and exercised directly in emailVerification.test.ts.
+vi.mock("./services/emailVerification", () => ({
+  issueVerificationToken: vi.fn(async () => ({ verifyUrl: "", delivered: true })),
+  consumeVerificationToken: vi.fn(async () => ({ ok: true, userId: "u" })),
+  emailVerificationRequired: () => false,
+}));
+
+// Rate limiting imports _core/trpc (real) but no env; leave it real so the
+// no-op-when-no-context path is exercised by the callers here (ctx.c is {}).
 vi.mock("./db", () => ({
   listAnalysesByOwner: vi.fn(),
   getAnalysisById: vi.fn(),
   createAnalysis: vi.fn(),
   deleteAnalysis: vi.fn(),
   countAnalysesByOwner: vi.fn(),
+  isEmailVerified: vi.fn(async () => false),
 }));
 
 const { collectBibliometrics } = await import("./services/bibliometrics");

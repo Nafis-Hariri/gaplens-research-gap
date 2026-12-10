@@ -9,4 +9,7 @@ export interface SessionUser {
   email: string;
   name: string | null;
   role: UserRole;
+  /** Optional because the auth layer yields the base identity; the business
+   *  `auth.me` procedure augments it from `email_verifications`. */
+  emailVerified?: boolean;
 }

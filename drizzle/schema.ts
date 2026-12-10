@@ -85,6 +85,30 @@ export const items = pgTable(
 );
 
 /**
+ * One-time email-verification tokens. Raw tokens are never stored — only their
+ * SHA-256 hex. An account is "verified" once it has a row here with `used_at`
+ * set, so the `users` system table stays untouched. Re-issuing deletes only
+ * UNUSED rows, keeping prior verifications intact.
+ */
+export const emailVerifications = pgTable(
+  "email_verifications",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("email_verifications_token_hash_uq").on(t.tokenHash),
+    index("email_verifications_user_idx").on(t.userId),
+  ],
+);
+
+/**
  * Global cache for third-party bibliometric responses. Not user data — its only
  * purpose is to avoid burning OpenAlex / Semantic Scholar quota on a repeated query.
  */
