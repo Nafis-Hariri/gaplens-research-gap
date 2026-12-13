@@ -101,7 +101,7 @@ export default function TrendChart({ points }: { points: TrendPoint[] }) {
 
       <p className="text-[0.6875rem] leading-relaxed text-muted-foreground">
         Setiap panel memakai skala vertikalnya sendiri. Kedua indeks punya cakupan dan semantik kueri
-        berbeda — Crossref di sini ±100× lebih besar dari OpenAlex — sehingga menggabungkannya dalam satu
+        berbeda: Crossref di sini ±100× lebih besar dari OpenAlex, sehingga menggabungkannya dalam satu
         sumbu (atau mengambil mediannya) akan menghasilkan angka yang tidak menggambarkan keduanya.
         Semantic Scholar tidak menyediakan agregat per tahun, jadi tidak masuk grafik.
       </p>

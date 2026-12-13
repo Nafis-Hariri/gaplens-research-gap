@@ -42,7 +42,7 @@ export const GAP_TYPES = [
     label: "Methodological Gap",
     short: "Metodologis",
     description:
-      "Desain, instrumen, atau teknik analisis yang belum dipakai pada topik ini — mis. longitudinal, mixed method, eksperimen.",
+      "Desain, instrumen, atau teknik analisis yang belum dipakai pada topik ini, misalnya longitudinal, mixed method, atau eksperimen.",
   },
   {
     id: "knowledge",
@@ -70,7 +70,7 @@ export const GAP_TYPES = [
     label: "Practical–Knowledge Conflict",
     short: "Praktik",
     description:
-      "Praktik di lapangan berbeda dari temuan akademik — kebijakan atau prosedur berjalan tanpa dasar bukti.",
+      "Praktik di lapangan berbeda dari temuan akademik: kebijakan atau prosedur berjalan tanpa dasar bukti.",
   },
 ] as const;
 export type GapId = (typeof GAP_TYPES)[number]["id"];

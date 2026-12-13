@@ -96,7 +96,7 @@ export function CountCards({ bib }: { bib: Bibliometrics }) {
             {bib.countRange.min.toLocaleString("id-ID")} – {bib.countRange.max.toLocaleString("id-ID")}
           </span>
           <span className="text-muted-foreground">
-            — bukan penjumlahan; ketiga indeks saling tumpang tindih.
+            bukan penjumlahan: ketiga indeks saling tumpang tindih.
           </span>
         </div>
       )}
@@ -119,7 +119,7 @@ export function FailureBanner({ bib }: { bib: Bibliometrics }) {
             <p className="text-[0.9375rem] font-semibold">Data bibliometrik tidak tersedia</p>
             <p className="text-[0.8125rem] text-muted-foreground">
               Tidak ada sumber yang menjawab pada percobaan ini. Analisis gap di bawah tetap dijalankan,
-              tetapi <strong className="font-medium text-foreground">tidak didukung data literatur</strong> —
+              tetapi <strong className="font-medium text-foreground">tidak didukung data literatur</strong>;
               skor dihitung murni dari struktur judul.
             </p>
             <ul className="space-y-1 pt-1">
@@ -146,13 +146,13 @@ export function FailureBanner({ bib }: { bib: Bibliometrics }) {
         <div className="space-y-1">
           <p className="text-[0.8125rem] font-medium">
             {failed.length} dari 3 sumber tidak menyumbang data
-            {bib.sourcesUsed.length === 1 && " — komponen bibliometrik dikeluarkan dari skor"}
+            {bib.sourcesUsed.length === 1 && ", jadi komponen bibliometrik dikeluarkan dari skor"}
           </p>
           <ul className="space-y-0.5">
             {failed.map((s) => (
               <li key={s.source} className="text-[0.75rem] text-muted-foreground">
                 <span className="font-medium text-foreground">{SOURCE_LABEL[s.source]}</span>{" "}
-                ({STATE_META[s.state].label}){s.message ? ` — ${s.message}` : ""}
+                ({STATE_META[s.state].label}){s.message ? `, ${s.message}` : ""}
               </li>
             ))}
           </ul>

@@ -51,7 +51,7 @@ export default function NewAnalysis() {
         <p className="t-caption">Analisis baru</p>
         <h1 className="t-h2 mt-2">Calon judul penelitianmu</h1>
         <p className="mt-2 text-[0.875rem] leading-relaxed text-muted-foreground">
-          Tulis judul apa adanya — belum harus sempurna. GapLens akan menunjukkan komponen mana yang
+          Tulis judul apa adanya. Belum harus sempurna. GapLens akan menunjukkan komponen mana yang
           belum dinyatakan, karena itu sendiri sudah penanda kelemahan judul.
         </p>
 
@@ -66,7 +66,7 @@ export default function NewAnalysis() {
               maxLength={300}
               required
               placeholder="Contoh: Pengaruh gamifikasi terhadap keterlibatan mahasiswa dalam pembelajaran daring"
-              className="focus-ring w-full resize-none rounded-[10px] border border-input bg-transparent px-3 py-2.5 text-[0.9375rem] leading-relaxed shadow-sm placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="focus-ring w-full resize-none rounded-[16px] border border-transparent bg-muted/70 px-4 py-3 text-[0.9375rem] leading-relaxed placeholder:text-muted-foreground/70 focus-visible:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             />
             <div className="flex items-center justify-between">
               <p className="text-[0.75rem] text-muted-foreground">3–300 karakter.</p>
@@ -94,7 +94,7 @@ export default function NewAnalysis() {
               id="field"
               value={field}
               onChange={(e) => setField(e.target.value)}
-              className="focus-ring h-10 w-full rounded-[10px] border border-input bg-card px-3 text-[0.875rem] shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="focus-ring h-11 w-full rounded-[14px] border border-transparent bg-muted/70 px-4 text-[0.875rem] focus-visible:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               {FIELDS.map((f) => (
                 <option key={f} value={f}>
@@ -113,10 +113,10 @@ export default function NewAnalysis() {
                   type="button"
                   onClick={() => setResearchType(r.id)}
                   className={cn(
-                    "focus-ring rounded-[10px] border px-3 py-2.5 text-[0.8125rem] font-medium transition-colors",
+                    "focus-ring rounded-[14px] px-3 py-3 text-[0.8125rem] font-semibold transition-colors",
                     researchType === r.id
-                      ? "border-primary/45 bg-accent text-accent-foreground"
-                      : "border-border text-muted-foreground hover:bg-muted hover:text-foreground",
+                      ? "bg-primary text-primary-foreground shadow-[0_10px_22px_-14px_rgba(106,98,232,0.9)]"
+                      : "bg-muted text-muted-foreground hover:bg-secondary hover:text-secondary-foreground",
                   )}
                 >
                   {r.label}
@@ -154,7 +154,7 @@ export default function NewAnalysis() {
               {busy ? "Menganalisis…" : "Analisis gap"}
             </Button>
             <p className="text-[0.75rem] text-muted-foreground">
-              {busy ? "Menghubungi tiga sumber data — biasanya 3–15 detik." : "Biasanya 3–15 detik."}
+              {busy ? "Menghubungi tiga sumber data, biasanya 3–15 detik." : "Biasanya 3–15 detik."}
             </p>
           </div>
         </form>
@@ -163,7 +163,7 @@ export default function NewAnalysis() {
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
           <p className="text-[0.75rem] leading-relaxed text-muted-foreground">
             Data bibliometrik diambil langsung dari Crossref, OpenAlex, dan Semantic Scholar. Bila salah
-            satu sumber gagal, laporan tetap dibuat dan menyebutkan sumber mana yang absen — tidak ada
+            satu sumber gagal, laporan tetap dibuat dan menyebutkan sumber mana yang absen. Tidak ada
             angka yang dikarang. Google Scholar hanya disediakan sebagai tautan verifikasi manual.
           </p>
         </div>

@@ -4,69 +4,76 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ── GapLens design tokens ──────────────────────────────────────────────────
-   "Paper" light theme: ivory ground, ink text, violet-ink accent.
-   Dark theme: deep ink ground, same accent family. */
+   "Soft minimalist SaaS" — airy off-white canvas, pure white elevated widgets,
+   periwinkle-violet accent, deep navy ink, soft rounded surfaces. */
 :root {
-  --radius: 0.875rem;
+  --radius: 1.25rem; /* 20px */
 
-  --background: #fbfaf7;
-  --foreground: #17151f;
+  --background: #f7f8fc;
+  --foreground: #1e1d3b;
+
   --card: #ffffff;
-  --card-foreground: #17151f;
+  --card-foreground: #1e1d3b;
   --popover: #ffffff;
-  --popover-foreground: #17151f;
+  --popover-foreground: #1e1d3b;
 
-  --primary: #4f35e8;
+  --primary: #6a62e8;
   --primary-foreground: #ffffff;
-  --secondary: #f2efe8;
-  --secondary-foreground: #2a2635;
-  --muted: #f4f1ea;
-  --muted-foreground: #6f6a5f;
-  --accent: #efeaff;
-  --accent-foreground: #3a24b8;
-  --destructive: #b4342a;
+  --secondary: #ebe9fc;
+  --secondary-foreground: #4b44b8;
+  --muted: #f0f1f8;
+  --muted-foreground: #8e92a4;
+  --accent: #ebe9fc;
+  --accent-foreground: #4b44b8;
+  --destructive: #e0475b;
   --destructive-foreground: #ffffff;
 
-  --border: #e6e2da;
-  --input: #e6e2da;
-  --ring: #6d4dff;
+  --border: #e7e9f2;
+  --input: #e2e4f0;
+  --ring: #6a62e8;
 
   /* semantic extras */
-  --mint: #12a594;
-  --amber: #c77d0a;
-  --brick: #b4342a;
-  --ink-soft: #8a8578;
-  --paper-line: #e6e2da;
+  --mint: #68b9a6;
+  --coral: #f28b82;
+  --amber: #e8a87c;
+  --brick: #d94f63;
+  --ink-soft: #8e92a4;
+  --paper-line: #e7e9f2;
+  --shadow-card: 0 10px 30px rgba(30, 29, 59, 0.04);
+  --shadow-card-raised: 0 18px 44px rgba(30, 29, 59, 0.1);
 }
 
 .dark {
-  --background: #0b1020;
-  --foreground: #e8eaf2;
-  --card: #151b2e;
-  --card-foreground: #e8eaf2;
-  --popover: #151b2e;
-  --popover-foreground: #e8eaf2;
+  --background: #14142b;
+  --foreground: #ecebf6;
+  --card: #1d1c38;
+  --card-foreground: #ecebf6;
+  --popover: #1d1c38;
+  --popover-foreground: #ecebf6;
 
-  --primary: #8b74ff;
-  --primary-foreground: #0b1020;
-  --secondary: #1d2438;
-  --secondary-foreground: #e8eaf2;
-  --muted: #1a2134;
-  --muted-foreground: #9aa3bd;
-  --accent: #232a44;
-  --accent-foreground: #cfc6ff;
-  --destructive: #e2604f;
-  --destructive-foreground: #0b1020;
+  --primary: #8b84f0;
+  --primary-foreground: #14142b;
+  --secondary: #2a2947;
+  --secondary-foreground: #d8d5f6;
+  --muted: #232240;
+  --muted-foreground: #8e92a4;
+  --accent: #2a2947;
+  --accent-foreground: #cfcbf7;
+  --destructive: #ef6b7c;
+  --destructive-foreground: #14142b;
 
-  --border: #262e46;
-  --input: #262e46;
-  --ring: #8b74ff;
+  --border: #2f2e50;
+  --input: #333258;
+  --ring: #8b84f0;
 
-  --mint: #2ec4b0;
-  --amber: #e0a33a;
-  --brick: #e2604f;
-  --ink-soft: #7d869e;
-  --paper-line: #262e46;
+  --mint: #6fc7b4;
+  --coral: #f4a29a;
+  --amber: #e8b98a;
+  --brick: #f0687c;
+  --ink-soft: #8e92a4;
+  --paper-line: #2f2e50;
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --shadow-card-raised: 0 18px 44px rgba(0, 0, 0, 0.4);
 }
 
 @theme inline {
@@ -90,17 +97,18 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-mint: var(--mint);
+  --color-coral: var(--coral);
   --color-amber: var(--amber);
   --color-brick: var(--brick);
   --color-ink-soft: var(--ink-soft);
 
   --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 6px);
+  --radius-xl: calc(var(--radius) + 4px);
 
-  --font-display: "Fraunces", "Instrument Serif", Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
 }
 
@@ -122,7 +130,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.015em;
   }
   ::selection {
@@ -131,25 +139,25 @@
 }
 
 @layer components {
-  /* Type scale — five deliberate levels, not one size everywhere. */
+  /* Type scale — geometric sans hierarchy, five deliberate levels. */
   .t-display {
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 5vw, 3.5rem);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    font-weight: 600;
+    font-size: clamp(2.1rem, 5vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.027em;
+    font-weight: 800;
   }
   .t-h2 {
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     line-height: 1.25;
     letter-spacing: -0.02em;
-    font-weight: 600;
+    font-weight: 700;
   }
   .t-h3 {
     font-size: 1.0625rem;
     line-height: 1.4;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.01em;
   }
   .t-body {
@@ -157,29 +165,36 @@
     line-height: 1.65;
   }
   .t-caption {
-    font-size: 0.78125rem;
+    font-size: 0.75rem;
     line-height: 1.5;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted-foreground);
-    font-weight: 500;
+    font-weight: 600;
   }
   .t-mono {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
 
+  /* Elevated white widget — borderless, generous radius, soft ambient shadow. */
   .paper-card {
     background: var(--card);
-    border: 1px solid var(--border);
+    border: 1px solid transparent;
     border-radius: var(--radius);
-    box-shadow:
-      0 1px 2px rgba(23, 21, 31, 0.04),
-      0 8px 24px -18px rgba(23, 21, 31, 0.18);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Popped-forward variant for active / feature cards. */
+  .paper-card-raised {
+    background: var(--card);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card-raised);
   }
 
   .hairline {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--paper-line);
   }
 
   .grain {
@@ -207,7 +222,8 @@
     color: #000 !important;
     font-size: 11pt;
   }
-  .paper-card {
+  .paper-card,
+  .paper-card-raised {
     box-shadow: none !important;
     border: 1px solid #ccc !important;
     break-inside: avoid;

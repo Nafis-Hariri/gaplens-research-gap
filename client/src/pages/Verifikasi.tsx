@@ -54,14 +54,14 @@ export default function Verifikasi() {
             {user ? (
               <Link
                 to="/dashboard"
-                className="focus-ring inline-flex h-10 items-center justify-center rounded-[10px] bg-primary px-4 text-[0.875rem] font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                className="focus-ring inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 text-[0.875rem] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
                 Ke pustaka analisis
               </Link>
             ) : (
               <Link
                 to="/login"
-                className="focus-ring inline-flex h-10 items-center justify-center rounded-[10px] bg-primary px-4 text-[0.875rem] font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                className="focus-ring inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 text-[0.875rem] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
                 Masuk
               </Link>

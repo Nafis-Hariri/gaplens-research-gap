@@ -34,8 +34,8 @@ export default function ScoreArc({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="t-mono text-[1.75rem] font-medium leading-none">{score}</span>
-        {label && <span className="mt-1 text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground">{label}</span>}
+        <span className="t-mono text-[1.85rem] font-bold leading-none">{score}</span>
+        {label && <span className="mt-1.5 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-muted-foreground">{label}</span>}
       </div>
     </div>
   );
@@ -44,7 +44,7 @@ export default function ScoreArc({
 export function ScoreBar({ score, tone }: { score: number; tone?: string }) {
   const color = tone ?? (score >= 70 ? "var(--mint)" : score >= 50 ? "var(--primary)" : score >= 35 ? "var(--amber)" : "var(--brick)");
   return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-foreground/10">
+    <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
       <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${Math.max(2, score)}%`, background: color }} />
     </div>
   );

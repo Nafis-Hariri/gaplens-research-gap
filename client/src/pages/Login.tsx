@@ -37,7 +37,7 @@ export default function Login() {
           Semua analisis tersimpan di akunmu dan bisa dibuka lagi kapan saja.
         </p>
 
-        <form onSubmit={onSubmit} className="paper-card mt-6 space-y-4 p-6">
+        <form onSubmit={onSubmit} className="paper-card mt-6 space-y-5 p-7">
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <Input

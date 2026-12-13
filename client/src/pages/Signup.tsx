@@ -38,7 +38,7 @@ export default function Signup() {
           Gratis. Hasil analisismu hanya terlihat olehmu.
         </p>
 
-        <form onSubmit={onSubmit} className="paper-card mt-6 space-y-4 p-6">
+        <form onSubmit={onSubmit} className="paper-card mt-6 space-y-5 p-7">
           <div className="space-y-2">
             <Label htmlFor="name">Nama</Label>
             <Input id="name" value={name} onChange={(e) => setName(e.target.value)} className="h-10" placeholder="Opsional" />

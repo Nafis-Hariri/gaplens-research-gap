@@ -2,7 +2,16 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 function Card({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="card" className={cn("rounded-xl border bg-card text-card-foreground shadow", className)} {...props} />;
+  return (
+    <div
+      data-slot="card"
+      className={cn(
+        "rounded-[20px] border border-transparent bg-card text-card-foreground shadow-[0_10px_30px_rgba(30,29,59,0.04)]",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
@@ -10,7 +19,13 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="card-title" className={cn("font-semibold leading-none tracking-tight", className)} {...props} />;
+  return (
+    <div
+      data-slot="card-title"
+      className={cn("text-base font-bold leading-none tracking-tight", className)}
+      {...props}
+    />
+  );
 }
 
 function CardDescription({ className, ...props }: React.ComponentProps<"div">) {

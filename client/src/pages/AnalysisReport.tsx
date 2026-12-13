@@ -52,7 +52,7 @@ function CopyButton({ text, label = "Salin" }: { text: string; label?: string })
           setDone(false);
         }
       }}
-      className="focus-ring no-print inline-flex h-7 items-center gap-1.5 rounded-[7px] border border-border px-2 text-[0.6875rem] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+      className="focus-ring no-print inline-flex h-8 items-center gap-1.5 rounded-full bg-muted px-3 text-[0.6875rem] font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground"
     >
       {done ? <Check className="h-3 w-3 text-mint" /> : <Copy className="h-3 w-3" />}
       {done ? "Tersalin" : label}
@@ -209,10 +209,10 @@ export default function AnalysisReport() {
       {/* Title block */}
       <header className="mt-5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-border px-2 py-0.5 text-[0.6875rem] font-medium text-muted-foreground">
+          <span className="rounded-full bg-secondary px-3 py-1 text-[0.6875rem] font-semibold text-secondary-foreground">
             {row.field}
           </span>
-          <span className="rounded-full border border-border px-2 py-0.5 text-[0.6875rem] capitalize text-muted-foreground">
+          <span className="rounded-full bg-muted px-3 py-1 text-[0.6875rem] font-semibold capitalize text-muted-foreground">
             {row.researchType.replace("-", " ")}
           </span>
           <span className="t-mono text-[0.6875rem] text-muted-foreground">
@@ -329,7 +329,7 @@ export default function AnalysisReport() {
           </table>
         </div>
         <p className="mt-2 text-[0.75rem] text-muted-foreground">
-          Komponen yang belum dinyatakan bukan kesalahan — tetapi judul yang menyebut populasi dan outcome
+          Komponen yang belum dinyatakan bukan kesalahan. Judul yang menyebut populasi dan outcome
           biasanya lebih mudah dipertahankan di sidang.
         </p>
       </Section>
@@ -413,7 +413,7 @@ export default function AnalysisReport() {
                 <p className="text-[0.8125rem] font-medium">{s.label}</p>
                 <CopyButton text={s.query} label="Salin string" />
               </div>
-              <pre className="t-mono mt-2 overflow-x-auto rounded-[9px] bg-muted px-3 py-2.5 text-[0.75rem] leading-relaxed">
+              <pre className="t-mono mt-2 overflow-x-auto whitespace-pre-wrap break-words rounded-[9px] bg-muted px-3 py-2.5 text-[0.75rem] leading-relaxed">
                 {s.query}
               </pre>
               <p className="mt-1.5 text-[0.6875rem] text-muted-foreground">{s.note}</p>
@@ -449,7 +449,7 @@ export default function AnalysisReport() {
             </a>
           </div>
           <p className="mt-2 text-[0.6875rem] leading-relaxed text-muted-foreground">
-            Google Scholar hanya tautan keluar untuk verifikasi manual — tidak dihitung dalam laporan dan
+            Google Scholar hanya tautan keluar untuk verifikasi manual; tidak dihitung dalam laporan dan
             tidak diambil datanya.
           </p>
         </div>
@@ -500,7 +500,7 @@ export default function AnalysisReport() {
               {/* Citations — OpenAlex only */}
               <div className="paper-card p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="t-caption text-[0.625rem]">Sitasi — hanya OpenAlex</p>
+                  <p className="t-caption text-[0.625rem]">Sitasi (hanya OpenAlex)</p>
                   <span className="rounded-full border border-border px-2 py-0.5 text-[0.625rem] text-muted-foreground">
                     {bib.citations.available ? `${bib.citations.sampleSize} publikasi teratas` : "tidak tersedia"}
                   </span>
@@ -552,7 +552,7 @@ export default function AnalysisReport() {
               {/* Semantic Scholar cross-check */}
               <div className="paper-card p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="t-caption text-[0.625rem]">Konfirmasi silang — Semantic Scholar</p>
+                  <p className="t-caption text-[0.625rem]">Konfirmasi silang (Semantic Scholar)</p>
                   <span className="rounded-full border border-border px-2 py-0.5 text-[0.625rem] text-muted-foreground">
                     {bib.crossCheck.available
                       ? `${bib.crossCheck.matched}/${bib.crossCheck.checked} DOI dikenali`
@@ -582,8 +582,7 @@ export default function AnalysisReport() {
                       </div>
                     </div>
                     <p className="mt-2.5 text-[0.75rem] leading-relaxed text-muted-foreground">
-                      {bib.crossCheck.note} Angka sitasi yang dipakai di laporan tetap dari OpenAlex —
-                      konfirmasi ini hanya menunjukkan apakah indeks kedua mengenali paper yang sama.
+                      {bib.crossCheck.note} Angka sitasi yang dipakai di laporan tetap dari OpenAlex. Konfirmasi ini hanya menunjukkan apakah indeks kedua mengenali paper yang sama.
                     </p>
                   </>
                 ) : (
@@ -615,7 +614,7 @@ export default function AnalysisReport() {
                     ))}
                   </ul>
                   <p className="mt-2 text-[0.6875rem] text-muted-foreground">
-                    Peringkat memakai hitungan tertinggi antar sumber — tidak dijumlahkan.
+                    Peringkat memakai hitungan tertinggi antar sumber, tidak dijumlahkan.
                   </p>
                 </div>
               )}
@@ -691,7 +690,7 @@ export default function AnalysisReport() {
             <p className="mt-2 text-[0.6875rem] leading-relaxed text-muted-foreground">
               Diambil {new Date(bib.fetchedAt).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })} dari{" "}
               {bib.sourcesUsed.length ? bib.sourcesUsed.map((s) => SOURCE_LABEL[s]).join(", ") : "tidak ada sumber"}.
-              Google Scholar tidak dihitung — tautan verifikasi manual ada di bagian strategi pencarian.
+              Google Scholar tidak dihitung; tautan verifikasi manual ada di bagian strategi pencarian.
             </p>
           </div>
         </div>
@@ -747,7 +746,7 @@ export default function AnalysisReport() {
           <p>
             Hitungan publikasi dari Crossref, OpenAlex, dan Semantic Scholar ditampilkan terpisah dan tidak
             dijumlahkan, karena ketiga indeks saling tumpang tindih. Data sitasi hanya berasal dari OpenAlex.
-            Sumber yang gagal dinyatakan gagal — tidak ada angka pengganti.
+            Sumber yang gagal dinyatakan gagal. Tidak ada angka pengganti.
           </p>
           <p>
             Sebelum memakai hasil ini di proposal, verifikasi manual tetap wajib: buka string pencarian di
@@ -763,13 +762,13 @@ export default function AnalysisReport() {
       <div className="no-print mt-8 flex flex-wrap items-center gap-2 border-t border-border pt-5">
         <Link
           to="/analisis/baru"
-          className="focus-ring inline-flex h-10 items-center gap-2 rounded-[10px] bg-primary px-4 text-[0.8125rem] font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          className="focus-ring inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-[0.8125rem] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
         >
           <RefreshCw className="h-3.5 w-3.5" /> Analisis judul lain
         </Link>
         <Link
           to="/dashboard"
-          className="focus-ring inline-flex h-10 items-center rounded-[10px] border border-border px-4 text-[0.8125rem] font-medium transition-colors hover:bg-muted"
+          className="focus-ring inline-flex h-11 items-center rounded-full bg-muted px-5 text-[0.8125rem] font-semibold transition-colors hover:bg-secondary"
         >
           Kembali ke pustaka
         </Link>
