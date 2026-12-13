@@ -2,40 +2,39 @@
 
 **Coba langsung: [gaplens.fly.dev](https://gaplens.fly.dev)**
 
-GapLens membantu peneliti (skripsi, tesis, disertasi, artikel jurnal) menemukan
-celah penelitian dari sebuah judul: mengambil **bibliometrik nyata** dari tiga
-sumber terbuka (Crossref, OpenAlex, Semantic Scholar), lalu menilai judul itu
-terhadap **tujuh tipe celah penelitian** (taksonomi Miles 2017), dan merumuskan
-pertanyaan penelitian, string pencarian, sudut kebaruan, rencana metodologi,
-serta risiko yang menyertainya — lengkap dengan skor peluang (0–100) dan
-verdict: *lemah / cukup / kuat / sangat kuat*.
+GapLens membaca sebuah judul penelitian dan menunjukkan di mana celahnya. Data
+bibliometrik diambil dari tiga sumber terbuka (Crossref, OpenAlex, Semantic
+Scholar), judul dinilai terhadap tujuh tipe celah menurut taksonomi Miles
+(2017), lalu laporan merumuskan pertanyaan penelitian, string pencarian, sudut
+kebaruan, rencana metodologi, dan risiko yang menyertainya, dengan skor peluang
+0–100 dan satu verdict: *lemah / cukup / kuat / sangat kuat*.
 
-> **Disclaimer:** skor gap bersifat **heuristik**, bukan systematic review.
-> Setiap laporan menyatakan sendiri basis skornya (`full` = ≥2 sumber
-> bibliometrik menjawab, `heuristic-only` = struktur judul saja). Google
-> Scholar hanya tautan keluar — tidak pernah dipanggil sebagai data.
+> Skor gap bersifat **heuristik**, bukan systematic review. Setiap laporan
+> menyatakan basis skornya sendiri (`full` = ≥2 sumber bibliometrik menjawab,
+> `heuristic-only` = struktur judul saja). Google Scholar hanya tautan keluar dan
+> tidak pernah dipanggil sebagai data.
 
 ## Fitur
 
-- **7 tipe celah dinilai** — Population, Empirical, Methodological, Knowledge,
-  Theoretical, Evidence, Practical–Knowledge Conflict — masing-masing dengan
+- **7 tipe celah dinilai**: Population, Empirical, Methodological, Knowledge,
+  Theoretical, Evidence, dan Practical–Knowledge Conflict. Masing-masing dengan
   skor, pendorong (driver) poin, dan cara menutup celahnya.
-- **Bibliometrik tiga sumber** — jumlah publikasi per sumber + rentang min–maks
+- **Bibliometrik tiga sumber**: jumlah publikasi per sumber, rentang min–maks
   (dijelaskan eksplisit "bukan jumlah gabungan"), tren per tahun 1990–sekarang,
   pertumbuhan 5 tahun, jurnal teratas, karya terbaru dengan DOI.
-- **Blok sitasi dari OpenAlex saja** — median sitasi, persentase tanpa sitasi,
+- **Blok sitasi dari OpenAlex saja**: median sitasi, persentase tanpa sitasi,
   karya ter-sitasi, persentil; jika OpenAlex gagal, blok itu ditampilkan kosong
   beserta alasannya, tidak digantikan sumber lain.
-- **Cross-check Semantic Scholar** — berapa DOI yang bisa dikonfirmasi dan
+- **Cross-check Semantic Scholar**: berapa DOI yang bisa dikonfirmasi dan
   seberapa dekat hitungan sitasinya terhadap OpenAlex (tidak menggantikan,
   hanya konfirmasi).
-- **Rumusan siap pakai** — PICOS hasil ekstraksi judul, research questions
+- **Rumusan siap pakai**: PICOS hasil ekstraksi judul, research questions
   (masing-masing terikat ke satu tipe celah), search strings, novelty angles,
   rencana metode, dan daftar risiko + mitigasinya.
-- **Akun & dashboard** — signup/login email+password (bcryptjs, session cookie
+- **Akun & dashboard**: signup/login email+password (bcryptjs, session cookie
   jose), analisis tersimpan per pemilik (owner-scoped), pencarian & filter
   verdict.
-- **Integritas data dijaga kode** — sumber gagal tidak pernah membatalkan
+- **Integritas data dijaga kode**: sumber gagal tidak pernah membatalkan
   laporan (status per sumber ditampilkan); tidak ada angka yang direka; respons
   pihak ketiga di-cache 24 jam; rate-limit Crossref dihormati (gap 1,2 s).
 
@@ -112,8 +111,8 @@ untuk Cloud Run / host container mana pun.
 | `RESEND_API_KEY` | tidak | — | Pengiriman email verifikasi (Resend); tanpa ini tautan dicetak ke log server |
 | `MAIL_FROM` | tidak | `GapLens <onboarding@resend.dev>` | Alamat pengirim email verifikasi |
 
-Tanpa kunci API apa pun aplikasi tetap berjalan — semua sumber dipanggil
-anonim dan statusnya per sumber dilaporkan di laporan.
+Tanpa kunci API apa pun aplikasi tetap berjalan. Semua sumber dipanggil anonim
+dan statusnya per sumber tetap dilaporkan di laporan.
 
 ## Skrip
 
@@ -131,9 +130,9 @@ anonim dan statusnya per sumber dilaporkan di laporan.
 - `pnpm typecheck`: lulus, 0 error.
 - `pnpm test`: 164/166 lulus; 2 kegagalan di `server/_core/db.test.ts` hanya
   muncul saat suite penuh berjalan paralel dan lulus 4/4 saat dijalankan
-  sendiri — flaky karena state test saling bocor, bukan bug logika (perlu
-  isolasi pool vitest).
+  sendiri. Kegagalannya flaky karena state test saling bocor, bukan bug logika
+  (perlu isolasi pool vitest).
 
 ## Lisensi
 
-Belum ada file LICENSE — semua hak dilindungi sampai ditambahkan.
+Belum ada file LICENSE, jadi semua hak dilindungi sampai file itu ditambahkan.
