@@ -1,5 +1,7 @@
 # GapLens — Temukan Celah Penelitian
 
+**Coba langsung: [gaplens.fly.dev](https://gaplens.fly.dev)**
+
 GapLens membantu peneliti (skripsi, tesis, disertasi, artikel jurnal) menemukan
 celah penelitian dari sebuah judul: mengambil **bibliometrik nyata** dari tiga
 sumber terbuka (Crossref, OpenAlex, Semantic Scholar), lalu menilai judul itu
