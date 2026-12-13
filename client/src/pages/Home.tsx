@@ -1,6 +1,6 @@
 import { Link } from "wouter";
-import { ArrowRight, Search, Layers, GitBranch, ShieldCheck, ExternalLink, Sparkles } from "lucide-react";
-import AppShell from "@/components/AppShell";
+import { ArrowRight, Search, Layers, GitBranch, ShieldCheck, ExternalLink } from "lucide-react";
+import AppShell, { GapLensLogo } from "@/components/AppShell";
 import { useAuth } from "@/_core/useAuth";
 import { GAP_TYPES } from "@shared/gaplens";
 
@@ -250,7 +250,7 @@ export default function Home() {
 
       {/* CTA */}
       <section className="mt-14 overflow-hidden rounded-[24px] bg-primary px-8 py-12 text-center text-primary-foreground sm:px-12">
-        <Sparkles className="mx-auto h-6 w-6 opacity-80" aria-hidden />
+        <GapLensLogo className="mx-auto h-7 w-7 opacity-90" />
         <h2 className="mt-4 text-[1.5rem] font-extrabold tracking-tight sm:text-[1.75rem]">
           Judul yang baik dimulai dari celah yang jelas.
         </h2>
