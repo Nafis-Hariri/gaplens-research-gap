@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { Moon, Sun, Library, Plus, LogOut, Sparkles, MailWarning, Home } from "lucide-react";
+import { Moon, Sun, Library, Plus, LogOut, MailWarning, Home } from "lucide-react";
 import { useAuth } from "@/_core/useAuth";
 import { trpc } from "@/_core/trpc";
 import { cn } from "@/lib/utils";
@@ -34,11 +34,24 @@ export function ThemeToggle({ className }: { className?: string }) {
   );
 }
 
+export function GapLensLogo({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M76 9C75 21 79 30 89 35C78 35 72 39 68 46C68 37 65 30 56 26C36 21 22 34 22 52C22 69 34 80 50 80C59 80 64 75 64 67L64 62C64 57.5 54 56 42 55.5L86 55C78 57 75 62 75 72C75 80 75.5 85 75 90C72 82 65 81 56 86.5C53 88.2 49 89 45 89C26 89 14 73 14 52C14 31 29 17 50 17C61 17 70 16 76 9Z" />
+    </svg>
+  );
+}
+
 export function Wordmark({ compact = false }: { compact?: boolean }) {
   return (
     <Link to="/" className="focus-ring group flex items-center gap-2.5 rounded-xl">
       <span className="relative flex h-9 w-9 items-center justify-center rounded-[13px] bg-primary text-primary-foreground shadow-[0_8px_20px_-8px_rgba(106,98,232,0.75)]">
-        <Sparkles className="h-[1.05rem] w-[1.05rem]" />
+        <GapLensLogo className="h-[1.3rem] w-[1.3rem]" />
       </span>
       <span className="flex flex-col leading-none">
         <span className="text-[1.0625rem] font-extrabold tracking-tight">GapLens</span>
@@ -91,7 +104,7 @@ export default function AppShell({
           aria-label="GapLens, beranda"
           className="focus-ring flex h-11 w-11 items-center justify-center rounded-[15px] bg-white/15 text-white transition-colors hover:bg-white/25"
         >
-          <Sparkles className="h-5 w-5" />
+          <GapLensLogo className="h-[1.45rem] w-[1.45rem]" />
         </Link>
 
         <nav className="mt-7 flex w-full flex-1 flex-col items-center gap-2">
